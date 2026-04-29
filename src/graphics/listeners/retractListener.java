@@ -1,5 +1,6 @@
 package graphics.listeners;
 
+import controller.Replay;
 import controller.Services;
 import controller.Trace;
 
@@ -17,6 +18,7 @@ class retractListener extends ListenerFactory {
     public void actionPerformed(ActionEvent arg0) {
         try {
             Trace.getTrace().retract();
+            Replay.getInstance().removeLastSteps(1);
         } catch (Exception e) {
             Services.msg("No more retract!");
         }

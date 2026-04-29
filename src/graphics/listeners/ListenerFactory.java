@@ -57,6 +57,30 @@ public class ListenerFactory extends MouseAdapter implements ActionListener {
         return new possiblePositionActionListener(piece, position);
     }
 
+    public static saveReplayListener createSaveReplayListener() {
+        return new saveReplayListener();
+    }
+
+    public static loadReplayListener createLoadReplayListener() {
+        return new loadReplayListener();
+    }
+
+    public static playReplayListener createPlayReplayListener() {
+        return new playReplayListener();
+    }
+
+    public static nextStepListener createNextStepListener() {
+        return new nextStepListener();
+    }
+
+    public static prevStepListener createPrevStepListener() {
+        return new prevStepListener();
+    }
+
+    public static resetReplayListener createResetReplayListener() {
+        return new resetReplayListener();
+    }
+
     public static void setPossiblePositionsClear() {
         pieceActionListener.clearPossiblePos();
     }

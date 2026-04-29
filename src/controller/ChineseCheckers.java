@@ -3,6 +3,7 @@ package controller;
 import graphics.Timer;
 import graphics.View_2D;
 import graphics.listeners.ListenerFactory;
+import controller.Replay;
 
 /*
  * @(#)ChineseCheckers.java 1.30 13/11/22
@@ -97,6 +98,7 @@ public class ChineseCheckers {
             /*set trace record */
             pieces.moveAward(pieceToMove, piecePos, posToGoTo);
             trace.recordStep(pieceToMove, piecePos, posToGoTo);
+            Replay.getInstance().addStep(pieceToMove, piecePos, posToGoTo, players.getCurrentPlayer());
 
             view.menu.setRetractOption(true);
             /* check if any side wins or loses */
