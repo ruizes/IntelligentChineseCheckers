@@ -31,11 +31,17 @@ public class Menu extends JMenuBar {
             mThemeStars = new JMenuItem("Glorious Stars"),
             mImport = new JMenuItem("Import...", KeyEvent.VK_I),
             mExport = new JMenuItem("Export...", KeyEvent.VK_E),
+            mSaveReplay = new JMenuItem("Save Replay...", KeyEvent.VK_L),
+            mLoadReplay = new JMenuItem("Load Replay...", KeyEvent.VK_O),
             mExit = new JMenuItem("Exit", KeyEvent.VK_X),
             mRetract = new JMenuItem("Retract", KeyEvent.VK_R),
             mPauseGame = new JMenuItem("Pause", KeyEvent.VK_P),
             mResumeGame = new JMenuItem("Resume", KeyEvent.VK_S),
-            mMusicSwitch = new JMenuItem("Music off", KeyEvent.VK_O);
+            mMusicSwitch = new JMenuItem("Music off", KeyEvent.VK_M),
+            mPlayReplay = new JMenuItem("Play/Pause", KeyEvent.VK_F5),
+            mNextStep = new JMenuItem("Next Step", KeyEvent.VK_F6),
+            mPrevStep = new JMenuItem("Previous Step", KeyEvent.VK_F7),
+            mResetReplay = new JMenuItem("Reset Replay", KeyEvent.VK_F8);
     private JMenuItem[] playerNumberMenuItemList = {mTwoPlayers, mThreePlayers, mFourPlayers, mSixPlayers},
             themeMenuItemList = {mThemeWodden, mThemeStarryNight, mThemeGrass, mThemeStars};
 
@@ -65,12 +71,21 @@ public class Menu extends JMenuBar {
         mFile.add(mImport);
         mFile.add(mExport);
         mFile.addSeparator();
+        mFile.add(mSaveReplay);
+        mFile.add(mLoadReplay);
+        mFile.addSeparator();
         mFile.add(mExit);
 
         mControl.add(mRetract);
         mControl.addSeparator();
         mControl.add(mPauseGame);
         mControl.add(mResumeGame);
+        mControl.addSeparator();
+        mControl.add(mPlayReplay);
+        mControl.add(mNextStep);
+        mControl.add(mPrevStep);
+        mControl.add(mResetReplay);
+        mControl.addSeparator();
         mControl.add(mMusicSwitch);
     }
 
@@ -92,9 +107,15 @@ public class Menu extends JMenuBar {
         mExit.addActionListener(ListenerFactory.createExitOptionListener());
         mExport.addActionListener(ListenerFactory.createExportListener());
         mImport.addActionListener(ListenerFactory.createImportListener());
+        mSaveReplay.addActionListener(ListenerFactory.createSaveReplayListener());
+        mLoadReplay.addActionListener(ListenerFactory.createLoadReplayListener());
         mRetract.addActionListener(ListenerFactory.createRetractListener());
         mPauseGame.addActionListener(ListenerFactory.createPauseListener());
         mResumeGame.addActionListener(ListenerFactory.createResumeListener());
+        mPlayReplay.addActionListener(ListenerFactory.createPlayReplayListener());
+        mNextStep.addActionListener(ListenerFactory.createNextStepListener());
+        mPrevStep.addActionListener(ListenerFactory.createPrevStepListener());
+        mResetReplay.addActionListener(ListenerFactory.createResetReplayListener());
         mMusicSwitch.addActionListener(ListenerFactory.createMusicSwitchListener());
     }
 
