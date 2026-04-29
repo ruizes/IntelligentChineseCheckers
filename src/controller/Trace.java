@@ -76,4 +76,25 @@ public class Trace {
         step -= steps;
     }
 
+    public String getPieceAtStep(int stepIndex) {
+        if (stepIndex >= 1 && stepIndex < MAX_STACK_SIZE) {
+            return pieceStack[stepIndex];
+        }
+        return null;
+    }
+
+    public int[] getPrevPosAtStep(int stepIndex) {
+        if (stepIndex >= 1 && stepIndex < MAX_STACK_SIZE) {
+            return prevPosStack[stepIndex];
+        }
+        return null;
+    }
+
+    public int[] getPostPosAtStep(int stepIndex) {
+        if (stepIndex >= 1 && stepIndex < MAX_STACK_SIZE) {
+            return postPosStack[stepIndex];
+        }
+        return null;
+    }
+
 }
