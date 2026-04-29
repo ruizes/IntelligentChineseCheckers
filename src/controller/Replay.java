@@ -171,17 +171,34 @@ public class Replay {
     }
 
     public boolean saveToFile(File file) {
-        try (PrintWriter writer = new PrintWriter(file)) {
-            writer.println("VERSION:" + VERSION);
-            writer.println("PLAYERS:" + Players.getPlayers().getNumOfPlayers());
-            writer.println("CREATED:" + new SimpleDateFormat("yyyy-MM-dd HH:mm:ss").format(new Date()));
-            writer.println("---MOVES---");
-            for (ReplayStep step : steps) {
-                writer.println(step.serialize());
+        return saveToFileWithError(file) == null;
+    }
+
+    public String saveToFileWithError(File file) {
+        try {
+            if (file.exists()) {
+                if (!file.delete()) {
+                    return "Cannot overwrite existing file: " + file.getAbsolutePath();
+                }
             }
-            return true;
+
+            try (PrintWriter writer = new PrintWriter(file)) {
+                writer.println("VERSION:" + VERSION);
+                writer.println("PLAYERS:" + Players.getPlayers().getNumOfPlayers());
+                writer.println("CREATED:" + new SimpleDateFormat("yyyy-MM-dd HH:mm:ss").format(new Date()));
+                writer.println("---MOVES---");
+                for (ReplayStep step : steps) {
+                    writer.println(step.serialize());
+                }
+                writer.flush();
+                return null;
+            }
+        } catch (SecurityException e) {
+            return "Permission denied: " + e.getMessage();
         } catch (FileNotFoundException e) {
-            return false;
+            return "File not found or cannot create: " + e.getMessage();
+        } catch (Exception e) {
+            return "Error: " + e.getClass().getSimpleName() + " - " + e.getMessage();
         }
     }
 
