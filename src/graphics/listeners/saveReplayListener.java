@@ -1,7 +1,6 @@
 package graphics.listeners;
 
-import controller.Replay;
-import controller.Services;
+import controller.*;
 
 import javax.swing.*;
 import javax.swing.filechooser.FileNameExtensionFilter;
@@ -32,15 +31,24 @@ class saveReplayListener extends ListenerFactory {
         }
 
         Replay replay = Replay.getInstance();
+        
         if (replay.getTotalSteps() == 0) {
-            Services.msg("No moves to save!");
+            replay.initFromCurrentGame();
+        }
+
+        if (replay.getTotalSteps() == 0) {
+            Services.msg("No moves to save! Please make at least one move first.");
             return;
         }
 
-        if (replay.saveToFile(file)) {
-            Services.msg("Replay saved successfully!");
-        } else {
-            Services.msg("Failed to save replay!");
+        try {
+            if (replay.saveToFile(file)) {
+                Services.msg("Replay saved successfully! Total moves: " + replay.getTotalSteps());
+            } else {
+                Services.msg("Failed to save replay: Cannot write to file.");
+            }
+        } catch (Exception e) {
+            Services.msg("Failed to save replay: " + e.getMessage());
         }
     }
 }

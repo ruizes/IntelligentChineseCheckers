@@ -157,6 +157,19 @@ public class Replay {
         createTime = "";
     }
 
+    public void removeLastSteps(int count) {
+        if (count <= 0 || steps.isEmpty()) {
+            return;
+        }
+        int stepsToRemove = Math.min(count, steps.size());
+        for (int i = 0; i < stepsToRemove; i++) {
+            steps.remove(steps.size() - 1);
+        }
+        if (currentStepIndex >= steps.size()) {
+            currentStepIndex = steps.size() - 1;
+        }
+    }
+
     public boolean saveToFile(File file) {
         try (PrintWriter writer = new PrintWriter(file)) {
             writer.println("VERSION:" + VERSION);
